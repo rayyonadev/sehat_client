@@ -17,8 +17,14 @@ class AppStyle {
   static TextStyle regular18(Color color) =>
       _baseStyle(18, FontWeight.w400, color);
 
+  static TextStyle bold17(Color color) =>
+      _baseStyle(17, FontWeight.w700, color);
+
   static TextStyle semiBold20(Color color) =>
       _baseStyle(20, FontWeight.w500, color);
+
+  static TextStyle semiBold14(Color color) =>
+      _baseStyle(14, FontWeight.w500, color);
 
   static TextStyle regular16(Color color) =>
       _baseStyle(16, FontWeight.w400, color);

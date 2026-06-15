@@ -77,7 +77,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ButtonWidget(
             text: "Next",
             onTap: () {
-              context.push('/register');
+              if (currentPage < 2) {
+                _controller.nextPage(
+                  duration: Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                );
+              } else {
+                context.push('/register');
+              }
             },
             btnColor: AppColors.btnColor,
             textColor: AppColors.white,

@@ -19,9 +19,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: 'First Method',
-
-          routerConfig: AppRouter.appRouter, // 🔥 MUHIM
-
+          routerConfig: AppRouter.appRouter,
           theme: ThemeData(
             platform: TargetPlatform.iOS,
             primarySwatch: Colors.blue,

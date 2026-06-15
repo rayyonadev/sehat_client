@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_multi_formatter/formatters/phone_input_formatter.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:sehat_client/src/app_theme/app_colors.dart';
 import 'package:sehat_client/src/app_theme/app_style.dart';
 import 'package:sehat_client/src/widget/button_widget.dart';
@@ -14,6 +14,13 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final TextEditingController _phoneController = TextEditingController();
+  bool isCompleted = false;
+  var maskFormatter = MaskTextInputFormatter(
+    mask: '+998 ## ### ## ##',
+    filter: { "#": RegExp(r'[0-9]') },
+    type: MaskAutoCompletionType.lazy,
+  );
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,46 +56,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 SizedBox(height: 8.h,),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: SizedBox(
-                    width: double.infinity, // 1/1 (full width)
-                    child: TextField(
-                      keyboardType: TextInputType.phone,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w500,
+                  child: TextField(
+                    controller: _phoneController,
+                    inputFormatters: [maskFormatter],
+                    keyboardType: TextInputType.phone,
+                    onChanged: (val) {
+                      setState(() {
+                        isCompleted = maskFormatter.getUnmaskedText().length == 9;
+                      });
+                    },
+                    style: AppStyle.textStyle14Medium(AppColors.textColor),
+                    decoration: InputDecoration(
+                      hintText: "+998 _ _  _ _ _  _ _  _ _",
+                      hintStyle: AppStyle.regular16(AppColors.textGrey.withOpacity(0.5)),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                      filled: true,
+                      fillColor: Colors.white,
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                        borderSide: BorderSide(color: Color(0xffE2E8F0)),
                       ),
-                      inputFormatters: [
-                        PhoneInputFormatter(
-                          defaultCountryCode: 'UZ',
-                          allowEndlessPhone: false,
-                        ),
-                      ],
-                      decoration: InputDecoration(
-                        hintText: "+998 90 123 45 67",
-                        hintStyle: AppStyle.regular14(AppColors.textColor),
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 14,
-                        ),
-
-                        filled: true,
-                        fillColor: AppColors.white,
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30), // dumaloq
-                          borderSide: BorderSide.none,
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30),
-                          borderSide: BorderSide(color: Colors.grey.shade300),
-                        ),
-
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30),
-                          borderSide: BorderSide(color: Colors.blue),
-                        ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(100.r),
+                        borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                       ),
                     ),
                   ),
@@ -104,7 +94,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ],
           ),
           SizedBox(height: 24.h,),
-          ButtonWidget(text: "Continue", onTap: (){}, btnColor: AppColors.btnColor, textColor: AppColors.white),
+          ButtonWidget(
+            text: "Continue",
+            btnColor: isCompleted
+                ? AppColors.btnColor
+                : AppColors.btnBgColor,
+            textColor: AppColors.textColor,
+            onTap: () {
+              if (!isCompleted) return;
+              context.push("/verification");
+            },
+          ),
           SizedBox(height: 50.h,),
         ],
       ),
